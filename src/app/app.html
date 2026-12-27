@@ -85,10 +85,41 @@
           >{{ t('تكاملات محلية', 'Saudi integrations') }}<i class="forward"></i
         ></a>
         @for (p of partners.slice(0, 6); track p) {
-          <a [href]="link('integrations')" [class]="'word w' + $index" dir="ltr">{{ p }}</a>
+          <a [href]="link('integrations')" class="word" dir="ltr">{{ p }}</a>
         }
       </div>
     </div>
+    <section class="stats" id="stats">
+      <div class="container">
+        <div class="sectionhead">
+          <div>
+            <span class="label">{{ t('فين كير بالأرقام', 'VeinCare in numbers') }}</span>
+            <h2>{{ t('أرقام حقيقية من واقع التشغيل', 'Real numbers from live operations') }}</h2>
+          </div>
+        </div>
+        <div class="row g-3 g-lg-4">
+          @for (s of stats; track s[0]) {
+            <div class="col-6 col-lg-3">
+              <article [class]="'stat st' + $index">
+                <i [style.--i]="icon(s[0])"></i>
+                <strong class="metric">
+                  @if (en) {
+                    {{ s[3] }}
+                  } @else {
+                    <bdi dir="ltr">{{ s[1] }}</bdi>
+                    @if (s[2]) {
+                      <span>{{ s[2] }}</span>
+                    }
+                  }
+                </strong>
+                <h3>{{ s[en ? 5 : 4] }}</h3>
+                <p>{{ s[en ? 7 : 6] }}</p>
+              </article>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
     <section class="container pad" id="modules">
       <div class="sectionhead">
         <div>

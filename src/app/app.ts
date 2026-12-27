@@ -104,7 +104,49 @@ export class App {
       'Billing reviews the services provided, issues an invoice and follows the insurance claim.',
     ],
   ];
-  partners = ['nphies', 'Waseel', 'ZATCA', 'tabby', 'tamara', 'moyasar', 'Madfu'];
+  stats = [
+    [
+      'calendar-check',
+      '+8',
+      '',
+      '8+',
+      'سنوات خبرة',
+      'Years of experience',
+      'في بناء وتشغيل الأنظمة الصحية',
+      'Building & operating healthcare systems',
+    ],
+    [
+      'layers',
+      '18',
+      '',
+      '18',
+      'وحدة متكاملة',
+      'Integrated modules',
+      'من العيادات والمختبر حتى التأمين والمالية',
+      'From clinics & labs to insurance & billing',
+    ],
+    [
+      'users',
+      '+1',
+      'مليون',
+      '1M+',
+      'مريض',
+      'Patients served',
+      'سجل طبي نشط عبر المنصة',
+      'Patient records managed on VeinCare',
+    ],
+    [
+      'receipt-text',
+      '+100',
+      'مليون',
+      '100M+',
+      'معاملة',
+      'Transactions',
+      'زيارات وفحوصات وفواتير ومطالبات',
+      'Visits, lab orders, invoices & claims',
+    ],
+  ] as const;
+  partners = ['NPHIES', 'WASEEL', 'ZATCA', 'TABBY', 'TAMARA', 'MOYASAR', 'MADFU'];
   flows = [
     [
       'shield-check',
@@ -113,7 +155,7 @@ export class App {
       'تحقق من أهلية المريض عند الاستقبال، وتابع المطالبة بعد تسجيل الخدمات.',
       'Check patient eligibility at reception and follow the claim after services are recorded.',
       'نفيس · وصيل',
-      'NPHIES · Waseel',
+      'NPHIES · WASEEL',
     ],
     [
       'receipt-text',
@@ -131,7 +173,7 @@ export class App {
       'اختر طريقة الدفع المتاحة للمنشأة وتابع سندات القبض وحركة الصندوق اليومية.',
       'Choose a payment option available to the facility and reconcile receipts at the end of the day.',
       'تابي · تمارا · ميسر · مدفوع',
-      'Tabby · Tamara · Moyasar · Madfu',
+      'TABBY · TAMARA · MOYASAR · MADFU',
     ],
   ];
   tourNotes = [
