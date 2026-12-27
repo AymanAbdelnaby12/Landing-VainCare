@@ -1,0 +1,563 @@
+@let a = en ? 2 : 1;
+@let b = en ? 4 : 3;
+@let demo = t('احجز عرضًا توضيحيًا', 'Request a demo');
+@let current = screens[slide()];
+@let home = !page;
+<header (keydown.escape)="menu.set(false)">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a [href]="root"><img class="brand" [src]="asset('logo.webp')" alt="VeinCare" /></a>
+    <nav [class.open]="menu()">
+      @for (n of nav.slice(0, 5); track n[0]) {
+        <a [href]="link(n[0])" [attr.aria-current]="page === n[0] ? 'page' : null">{{ n[a] }}</a>
+      }
+    </nav>
+    <div class="tools d-flex align-items-center">
+      <a class="lang" [href]="(en ? '/ar' : '/en') + (page ? '/' + page : '')"
+        ><i [style.--i]="icon('globe')"></i>{{ t('English', 'العربية') }}</a
+      >
+      <a class="cta" [href]="link('demo')"
+        >{{ t('احجز عرضًا', 'Request demo') }}<i class="forward"></i
+      ></a>
+      <button
+        class="menu"
+        [attr.aria-label]="t('القائمة', 'Menu')"
+        [attr.aria-expanded]="menu()"
+        (click)="menu.set(!menu())"
+      >
+        <i [style.--i]="icon(menu() ? 'x' : 'menu')"></i>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+  @if (home) {
+    <section id="home" class="hero">
+      <div class="waves"></div>
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 heroText">
+            <div class="eyebrow">
+              <i [style.--i]="icon('hospital')"></i
+              >{{ t('نظام إدارة المستشفيات في السعودية', 'Saudi hospital management software') }}
+            </div>
+            <h1>
+              {{ t('مستشفاك بالكامل', 'Your entire hospital') }}<br /><em>{{
+                t('في نظام واحد', 'in one system')
+              }}</em>
+            </h1>
+            <p>
+              {{
+                t(
+                  'يربط فين كير العيادات والمختبر والأشعة والصيدلية والفوترة في ملف واحد للمريض، من حجز الموعد حتى تسوية مطالبة التأمين.',
+                  'VeinCare connects clinics, labs, imaging, pharmacy and billing through one patient record, from the first booking to the final claim.'
+                )
+              }}
+            </p>
+            <div class="actions">
+              <a class="cta" [href]="link('demo')">{{ demo }}<i class="forward"></i></a
+              ><a class="outline" [href]="link('tour')"
+                ><i [style.--i]="icon('circle-play')"></i
+                >{{ t('جولة في النظام', 'Take a tour') }}</a
+              >
+            </div>
+          </div>
+          <div class="col-lg-6 scene">
+            <img class="campus" fetchpriority="high" [src]="asset('campus.webp')" alt="" />
+            @for (c of [groups[0][1][0], groups[1][1][0], groups[2][1][1]]; track c[0]) {
+              <button [class]="'pin p' + $index" (click)="selected.set(c); detail.showModal()">
+                <i [style.--i]="icon(c[0])"></i
+                >{{
+                  [
+                    t('الملف الطبي', 'Patient record'),
+                    t('المختبر', 'Laboratory'),
+                    t('التأمين', 'Insurance'),
+                  ][$index]
+                }}<span></span>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="strip">
+      <div class="container">
+        <a [href]="link('integrations')"
+          >{{ t('تكاملات محلية', 'Saudi integrations') }}<i class="forward"></i
+        ></a>
+        @for (p of partners.slice(0, 6); track p) {
+          <a [href]="link('integrations')" [class]="'word w' + $index" dir="ltr">{{ p }}</a>
+        }
+      </div>
+    </div>
+    <section class="container pad" id="modules">
+      <div class="sectionhead">
+        <div>
+          <span class="label">{{ t('وحدات فين كير', 'VeinCare modules') }}</span>
+          <h2>{{ t('لكل فريق أدواته', 'Built around your teams') }}</h2>
+        </div>
+        <a class="textlink" [href]="link('modules')"
+          >{{ t('استكشف الوحدات الـ 18', 'Explore all 18 modules') }}<i class="forward"></i
+        ></a>
+      </div>
+      <div class="row g-4">
+        @for (g of groups; track g[0]) {
+          <div class="col-lg-4">
+            <a [class]="'feature f' + $index" [href]="link('modules') + '#group' + $index">
+              <div class="mini" dir="ltr">
+                @if ($index === 0) {
+                  <div class="record">
+                    <i [style.--i]="icon('users')"></i>
+                    <div>
+                      <b>{{ t('سجل الزيارة', 'Visit record') }}</b
+                      ><small>MRN • 00826</small>
+                    </div>
+                    <i [style.--i]="icon('circle-check')"></i>
+                  </div>
+                  <svg viewBox="0 0 300 60">
+                    <path
+                      d="M0 34h48l12 -8 12 9h23l8 -13 10 31 12 -50 11 35 8 -5h22l8 -7 12 8h24l7 -14 9 29 9 -45 12 30h53"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                    />
+                  </svg>
+                }
+                @if ($index === 1) {
+                  <div class="orbit">
+                    @for (c of g[1]; track c[0]) {
+                      <i [style.--i]="icon(c[0])" [style.--n]="$index"></i>
+                    }
+                    <img [src]="asset('icon.png')" alt="" />
+                  </div>
+                }
+                @if ($index === 2) {
+                  <div class="chart">
+                    <b>{{ t('حركة التحصيل', 'Collections') }}</b
+                    ><i [style.--i]="icon('chart-column')"></i>
+                    <div>
+                      @for (h of [36, 51, 32, 69, 52, 89, 66, 75, 100, 81, 98, 117]; track h) {
+                        <span [style.height.%]="h * 0.78"></span>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+              <h3>{{ g[0] }}<i class="forward"></i></h3>
+              <p>
+                {{
+                  [
+                    t(
+                      'المواعيد والملف الطبي والوصفات ومتابعة المريض عن بُعد.',
+                      'Manage appointments, patient records, prescriptions and video visits.'
+                    ),
+                    t(
+                      'من المختبر والأشعة إلى الأسنان والعلاج الطبيعي والتجميل والغسيل الكلوي.',
+                      'Connect labs, imaging, dental care, therapy, aesthetics and dialysis.'
+                    ),
+                    t(
+                      'تابع الفواتير والمطالبات والصلاحيات ومؤشرات الأداء.',
+                      'Track billing, claims, permissions and performance.'
+                    ),
+                  ][$index]
+                }}
+              </p></a
+            >
+          </div>
+        }
+      </div>
+    </section>
+    <section class="journey">
+      <div class="container pad">
+        <div class="row gy-5 align-items-center justify-content-between">
+          <div class="col-lg-6 visual">
+            <img
+              loading="lazy"
+              [src]="asset('team.webp')"
+              [alt]="t('فريق طبي يراجع ملفًا', 'Clinicians reviewing a record')"
+            />
+            <div class="caption">
+              <i [style.--i]="icon(steps[step()][0])"></i><b>{{ steps[step()][a] }}</b
+              ><small dir="ltr">0{{ step() + 1 }} / 04</small>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <span class="label">{{ t('رحلة المريض', 'Patient journey') }}</span>
+            <h2>{{ t('ملف واحد يرافق كل زيارة', 'One record at every step') }}</h2>
+            @for (s of steps; track s[0]) {
+              <button
+                class="step"
+                [attr.aria-expanded]="step() === $index"
+                (click)="step.set($index)"
+              >
+                <span>0{{ $index + 1 }}</span
+                >{{ s[a] }}<i [style.--i]="icon(step() === $index ? 'minus' : 'plus')"></i>
+              </button>
+              @if (step() === $index) {
+                <p class="stepText">{{ s[b] }}</p>
+              }
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  }
+  @if (page === 'modules') {
+    <section class="intro">
+      <div class="container">
+        <span class="label">{{ t('دليل الوحدات', 'Module directory') }}</span>
+        <h1>
+          {{ t('18 وحدة.', '18 modules.') }} <em>{{ t('منصة واحدة.', 'One platform.') }}</em>
+        </h1>
+        <p>{{ info[en ? 3 : 2] }}</p>
+        <label class="search"
+          ><i [style.--i]="icon('search')"></i
+          ><input
+            type="search"
+            [placeholder]="
+              t('ابحث عن وحدة مثل الأشعة أو التأمين', 'Search modules, e.g. imaging or billing')
+            "
+            [value]="query()"
+            (input)="query.set($any($event.target).value)"
+        /></label>
+      </div>
+    </section>
+    <div class="container pad directory">
+      <div class="filters">
+        @for (g of [t('الكل', 'All'), groups[0][0], groups[1][0], groups[2][0]]; track g) {
+          <button
+            [attr.aria-pressed]="category() === $index - 1"
+            (click)="category.set($index - 1)"
+          >
+            {{ g }}
+          </button>
+        }
+      </div>
+      @for (g of groups; track g[0]) {
+        <section
+          [id]="'group' + $index"
+          [hidden]="category() !== -1 && category() !== $index"
+          [class]="'group group' + $index"
+        >
+          <h2>{{ g[0] }}</h2>
+          <div class="row g-4">
+            @for (c of g[1]; track c[0]) {
+              @if (match(c)) {
+                <div class="col-md-6 col-lg-4">
+                  <button class="module" (click)="selected.set(c); detail.showModal()">
+                    <i [style.--i]="icon(c[0])"></i><i class="forward"></i
+                    ><strong>{{ c[a] }}</strong
+                    ><span>{{ c[b] }}</span>
+                  </button>
+                </div>
+              }
+            }
+          </div>
+        </section>
+      }
+      @if (noResult()) {
+        <p class="empty">
+          {{ t('لم نجد وحدة مطابقة.', 'No matching modules.') }}
+          <button class="textlink" (click)="query.set(''); category.set(-1)">
+            {{ t('عرض الكل', 'Show all') }}
+          </button>
+        </p>
+      }
+    </div>
+  }
+  @if (page === 'integrations') {
+    <section class="connect">
+      <div class="container pad">
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-6">
+            <span class="label">{{ t('التكاملات', 'Integrations') }}</span>
+            <h1>
+              {{ t('من التحقق من الأهلية', 'From eligibility') }}<br /><em>{{
+                t('إلى تحصيل الفاتورة', 'to payment')
+              }}</em>
+            </h1>
+            <p>{{ info[en ? 3 : 2] }}</p>
+            <a class="cta" [href]="link('demo')">{{ demo }}<i class="forward"></i></a>
+          </div>
+          <div class="col-lg-6">
+            <div class="network" dir="ltr">
+              <img [src]="asset('icon.png')" alt="VeinCare" />
+              @for (p of partners; track p) {
+                <button
+                  [style.--n]="$index"
+                  (click)="chosen.set($index < 2 ? 0 : $index === 2 ? 1 : 2)"
+                  [attr.aria-pressed]="chosen() === ($index < 2 ? 0 : $index === 2 ? 1 : 2)"
+                >
+                  {{ p }}
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="container pad">
+      <div class="row gy-4 align-items-center justify-content-between">
+        <div class="col-lg-5">
+          <span class="label">{{ t('خطوات العمل', 'Workflow') }}</span>
+          <h2>{{ t('كيف يعمل الربط؟', 'How it works') }}</h2>
+          @for (f of flows; track f[0]) {
+            <button
+              class="step"
+              (click)="chosen.set($index)"
+              [attr.aria-pressed]="chosen() === $index"
+            >
+              <i [style.--i]="icon(f[0])"></i>{{ f[a] }}<i class="forward"></i>
+            </button>
+          }
+        </div>
+        @let flow = flows[chosen()];
+        <div class="col-lg-6">
+          <article class="flow">
+            <i [style.--i]="icon(flow[0])"></i>
+            <h3>{{ flow[en ? 6 : 5] }}</h3>
+            <p>{{ flow[b] }}</p>
+            <small>{{
+              t(
+                'تختلف خيارات التفعيل حسب تعاقدات المنشأة.',
+                'Availability depends on your facility’s provider agreements.'
+              )
+            }}</small>
+          </article>
+        </div>
+      </div>
+    </section>
+  }
+  @if (page === 'tour' || home) {
+    <section id="tour" class="tour">
+      <div class="container pad">
+        <div class="row align-items-center gy-5 justify-content-between">
+          <div class="col-lg-5">
+            <span class="label">{{ t('شاشات فعلية من النظام', 'Real product screens') }}</span>
+            @if (home) {
+              <h2>{{ t('جولة داخل فين كير', 'Inside VeinCare') }}</h2>
+            } @else {
+              <h1>{{ info[en ? 1 : 0] }}</h1>
+            }
+            @for (s of screens; track s[0]) {
+              <button
+                class="slide"
+                [attr.aria-pressed]="slide() === $index"
+                (click)="slide.set($index)"
+              >
+                <span>0{{ $index + 1 }}</span
+                >{{ s[a] }}<i class="forward"></i>
+              </button>
+              @if (slide() === $index) {
+                <p>{{ tourNotes[slide()][en ? 1 : 0] }}</p>
+              }
+            }
+          </div>
+          <div class="col-lg-6">
+            <button class="screen" (click)="viewer.showModal()">
+              <span dir="ltr"><b>● ● ●</b> VeinCare HMS <i [style.--i]="icon('expand')"></i></span
+              ><img [src]="asset(current[0] + '.webp')" [alt]="current[a]" loading="lazy" />
+            </button>
+            <div class="controls">
+              <button
+                [attr.aria-label]="t('السابق', 'Previous')"
+                (click)="slide.set((slide() + 2) % 3)"
+              >
+                <i class="back"></i></button
+              ><span dir="ltr">0{{ slide() + 1 }} / 03</span
+              ><button
+                [attr.aria-label]="t('التالي', 'Next')"
+                (click)="slide.set((slide() + 1) % 3)"
+              >
+                <i class="forward"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    @if (!home) {
+      <section class="container pad">
+        <span class="label">{{ t('معرض الشاشات', 'Screen gallery') }}</span>
+        <h2>{{ t('اختر شاشة لتكبيرها', 'Choose a screen to enlarge') }}</h2>
+        <div class="row g-4">
+          @for (s of screens; track s[0]) {
+            <div class="col-md-4">
+              <button class="thumb" (click)="slide.set($index); viewer.showModal()">
+                <img [src]="asset(s[0] + '.webp')" [alt]="s[a]" /><strong
+                  >{{ s[a] }} <i [style.--i]="icon('expand')"></i
+                ></strong>
+              </button>
+            </div>
+          }
+        </div>
+      </section>
+    }
+  }
+  @if (home || page === 'faq') {
+    <section id="faq" class="questions" [class.full]="!home">
+      <div class="container pad">
+        <div class="row gy-4 justify-content-between">
+          <div class="col-lg-4">
+            <span class="label">{{ t('مركز المساعدة', 'Help center') }}</span>
+            @if (home) {
+              <h2>{{ t('الأسئلة الشائعة', 'Common questions') }}</h2>
+              <a class="textlink" [href]="link('faq')"
+                >{{ t('كل الأسئلة', 'All questions') }}<i class="forward"></i
+              ></a>
+            } @else {
+              <h1>{{ info[en ? 1 : 0] }}</h1>
+              <a class="help" [href]="mail"
+                ><i [style.--i]="icon('headset')"></i
+                >{{ t('اسأل فريق فين كير', 'Ask the VeinCare team') }}<i class="forward"></i
+              ></a>
+            }
+          </div>
+          <div class="col-lg-7">
+            @if (!home) {
+              <label class="search"
+                ><i [style.--i]="icon('search')"></i
+                ><input
+                  type="search"
+                  [placeholder]="t('ابحث في الأسئلة', 'Search questions')"
+                  (input)="query.set($any($event.target).value)"
+              /></label>
+            }
+            @for (q of home ? faq : questions; track q[0]) {
+              @if (match(q)) {
+                <details name="faqs" [open]="$first">
+                  <summary>{{ q[en ? 1 : 0] }}<i [style.--i]="icon('plus')"></i></summary>
+                  <p>{{ q[en ? 3 : 2] }}</p>
+                </details>
+              }
+            }
+            <p class="none">{{ t('جرّب كلمة بحث أخرى.', 'Try another search.') }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  }
+  @if (page === 'demo') {
+    <section class="contact">
+      <div class="container pad">
+        <div class="row gy-5 justify-content-between align-items-center">
+          <div class="col-lg-5">
+            <span class="label">{{ t('تواصل معنا', 'Get in touch') }}</span>
+            <h1>{{ demo }}</h1>
+            <p>{{ info[en ? 3 : 2] }}</p>
+            <img [src]="asset('team.webp')" alt="" />
+            <div class="direct">
+              <a href="tel:+966543065366" dir="ltr"
+                ><i [style.--i]="icon('phone')"></i>+966 54 306 5366</a
+              ><a [href]="mail"><i [style.--i]="icon('mail')"></i>info&#64;dlsit.net</a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <form #form (submit)="demoSubmit($event, form)">
+              <h2>{{ t('ما الذي تود استكشافه؟', 'What would you like to see?') }}</h2>
+              <label
+                >{{ t('الاسم', 'Name')
+                }}<input name="name" autocomplete="name" maxlength="90" required /></label
+              ><label
+                >{{ t('اسم المنشأة', 'Facility name')
+                }}<input name="facility" autocomplete="organization" maxlength="120" required
+              /></label>
+              <label
+                >{{ t('مجال الاهتمام', 'Focus area')
+                }}<select name="focus">
+                  <option>{{ t('جولة شاملة', 'Full walkthrough') }}</option>
+                  @for (g of groups; track g[0]) {
+                    <optgroup [label]="g[0]">
+                      @for (c of g[1]; track c[0]) {
+                        <option [selected]="focus === c[1]">{{ c[a] }}</option>
+                      }
+                    </optgroup>
+                  }
+                </select></label
+              >
+              <button class="cta" type="submit">
+                {{ t('جهّز طلب البريد الإلكتروني', 'Prepare email request')
+                }}<i [style.--i]="icon('send')"></i>
+              </button>
+              <small aria-live="polite">{{
+                prepared()
+                  ? t(
+                      'أرسل الرسالة من تطبيق البريد لإتمام الطلب. إذا لم يفتح التطبيق، راسلنا على info@dlsit.net.',
+                      'Send the draft from your email app. If it didn’t open, contact info@dlsit.net.'
+                    )
+                  : t(
+                      'سيفتح تطبيق البريد لمراجعة الطلب وإرساله. لا تُدخل بيانات مرضى.',
+                      'Review and send the draft in your email app. Please omit patient data.'
+                    )
+              }}</small>
+              <a class="outline" target="_blank" rel="noopener" href="https://wa.me/966543065366"
+                ><i [style.--i]="icon('messages-square')"></i
+                >{{ t('تواصل عبر واتساب', 'Chat on WhatsApp') }}</a
+              >
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  } @else {
+    <div class="container">
+      <section class="closing">
+        <h2>{{ t('كيف سيعمل فين كير في منشأتك؟', 'How would VeinCare fit your facility?') }}</h2>
+        <a class="cta" [href]="link('demo')">{{ demo }}<i class="forward"></i></a>
+      </section>
+    </div>
+  }
+</main>
+<footer class="container">
+  <div class="row gy-4">
+    <div class="col-lg-5">
+      <a [href]="root"><img class="brand" [src]="asset('logo.webp')" alt="VeinCare" /></a>
+      <p>
+        {{ t('نظام إدارة المستشفيات والمراكز الطبية', 'Hospital and medical center management') }}
+      </p>
+    </div>
+    <div class="col-6 col-lg-3">
+      @for (n of nav.slice(1, 4); track n[0]) {
+        <a [href]="link(n[0])">{{ n[a] }}</a>
+      }
+    </div>
+    <div class="col-6 col-lg-4">
+      <a [href]="link('faq')">{{ nav[4][a] }}</a
+      ><a href="mailto:info@dlsit.net">info&#64;dlsit.net</a
+      ><a href="tel:+966563164058"><bdi>+966 56 316 4058</bdi></a>
+    </div>
+  </div>
+  <div class="bottom">
+    <a href="https://dlsit.net" dir="ltr">© 2026 DLS IT Solutions</a
+    ><span>{{ t('الدمام، المملكة العربية السعودية', 'Dammam, Saudi Arabia') }}</span>
+  </div>
+</footer>
+<dialog #detail>
+  <button class="close" (click)="detail.close()" [attr.aria-label]="t('إغلاق', 'Close')">
+    <i [style.--i]="icon('x')"></i>
+  </button>
+  @if (selected().length) {
+    <i [style.--i]="icon(selected()[0])"></i>
+    <h2>{{ selected()[a] }}</h2>
+    <p>{{ selected()[b] }}</p>
+    <a class="cta" [href]="focusUrl()">{{ demo }}<i class="forward"></i></a>
+  }
+</dialog>
+<dialog
+  #viewer
+  class="lightbox"
+  (keydown.arrowright)="slide.set((slide() + (en ? 1 : 2)) % 3)"
+  (keydown.arrowleft)="slide.set((slide() + (en ? 2 : 1)) % 3)"
+>
+  <button class="close" (click)="viewer.close()" [attr.aria-label]="t('إغلاق', 'Close')">
+    <i [style.--i]="icon('x')"></i>
+  </button
+  ><img [src]="asset(current[0] + '.webp')" loading="lazy" [alt]="current[a]" />
+  <div class="controls">
+    <button [attr.aria-label]="t('السابق', 'Previous')" (click)="slide.set((slide() + 2) % 3)">
+      <i class="back"></i></button
+    >{{ current[a]
+    }}<button [attr.aria-label]="t('التالي', 'Next')" (click)="slide.set((slide() + 1) % 3)">
+      <i class="forward"></i>
+    </button>
+  </div>
+</dialog>

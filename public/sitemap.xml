@@ -1,0 +1,62 @@
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://hmssys.com/ar</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hmssys.com/ar"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hmssys.com/en"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hmssys.com/ar"/>
+</url>
+<url><loc>https://hmssys.com/en</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hmssys.com/ar"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hmssys.com/en"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hmssys.com/ar"/>
+</url>
+<url><loc>https://hmssys.com/ar/modules</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hmssys.com/ar/modules"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hmssys.com/en/modules"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hmssys.com/ar/modules"/>
+</url>
+<url><loc>https://hmssys.com/en/modules</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hmssys.com/ar/modules"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hmssys.com/en/modules"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hmssys.com/ar/modules"/>
+</url>
+<url><loc>https://hmssys.com/ar/integrations</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hmssys.com/ar/integrations"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hmssys.com/en/integrations"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hmssys.com/ar/integrations"/>
+</url>
+<url><loc>https://hmssys.com/en/integrations</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hmssys.com/ar/integrations"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hmssys.com/en/integrations"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hmssys.com/ar/integrations"/>
+</url>
+<url><loc>https://hmssys.com/ar/tour</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hmssys.com/ar/tour"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hmssys.com/en/tour"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hmssys.com/ar/tour"/>
+</url>
+<url><loc>https://hmssys.com/en/tour</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hmssys.com/ar/tour"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hmssys.com/en/tour"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hmssys.com/ar/tour"/>
+</url>
+<url><loc>https://hmssys.com/ar/faq</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hmssys.com/ar/faq"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hmssys.com/en/faq"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hmssys.com/ar/faq"/>
+</url>
+<url><loc>https://hmssys.com/en/faq</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hmssys.com/ar/faq"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hmssys.com/en/faq"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hmssys.com/ar/faq"/>
+</url>
+<url><loc>https://hmssys.com/ar/demo</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hmssys.com/ar/demo"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hmssys.com/en/demo"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hmssys.com/ar/demo"/>
+</url>
+<url><loc>https://hmssys.com/en/demo</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hmssys.com/ar/demo"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hmssys.com/en/demo"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hmssys.com/ar/demo"/>
+</url>
+</urlset>
